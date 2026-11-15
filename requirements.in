@@ -1,0 +1,18 @@
+
+# requirements.in
+
+# Scientific computing
+numpy
+scipy
+sympy
+pint
+
+# Scientific visualisation
+matplotlib
+pyqtgraph
+
+# Desktop application
+pyside6
+
+# Automated testing
+pytest
