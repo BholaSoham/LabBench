@@ -27,3 +27,4 @@ dist/
 # Local environment variables
 .env
 
+.docs/
