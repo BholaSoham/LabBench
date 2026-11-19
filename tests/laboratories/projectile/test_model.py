@@ -310,3 +310,57 @@ def test_trajectory_endpoint_with_non_divisible_time_step():
     )
 
     assert points[-1][1] == pytest.approx(0.0, abs=1e-12)
+
+def test_reference_case_30_degree_upward_launch():
+    """Independent reference: v0=20, angle=30degree, g=10, h=0"""
+    gravity= 10.0
+    vx,vy = velocity_components(20.0,30.0)
+    assert vx == pytest.approx(10.0 * math.sqrt(3))
+    assert vy == pytest.approx(10.0)
+    assert time_to_max_height(20.0,30.0, gravity) == pytest.approx(1.0)
+    assert maximum_height(20.0,30.0,gravity) == pytest.approx(5.0)
+    assert total_flight_time(20.0,30.0,gravity) == pytest.approx(2.0)
+    assert horizontal_range(20.0,30.0,gravity) ==  pytest.approx(20.0*math.sqrt(3))
+
+def test_reference_case_horizontal_launch_from_height():
+    """Independent reference: v0=10, angle=0°, g=10, h=20."""
+    gravity = 10.0
+
+    assert time_to_max_height(10.0, 0.0, gravity) == pytest.approx(0.0)
+    assert maximum_height(10.0, 0.0, gravity, initial_height=20.0) == pytest.approx(20.0)
+    assert total_flight_time(10.0, 0.0, gravity, initial_height=20.0) == pytest.approx(2.0)
+    assert horizontal_range(10.0, 0.0, gravity, initial_height=20.0) == pytest.approx(20.0)
+
+    x, y = position_at_time(
+        10.0, 0.0, 1.0, gravity, initial_height=20.0
+    )
+    assert x == pytest.approx(10.0)
+    assert y == pytest.approx(15.0)
+
+    vx, vy = velocity_at_time(10.0, 0.0, 1.0, gravity)
+    assert vx == pytest.approx(10.0)
+    assert vy == pytest.approx(-10.0)
+
+    assert speed_at_time(10.0, 0.0, 1.0, gravity) == pytest.approx(10.0 * math.sqrt(2))
+
+
+def test_reference_case_downward_launch_from_height():
+    """Independent reference: v0=10, angle=-90°, g=10, h=20."""
+    gravity = 10.0
+    expected_flight_time = math.sqrt(5.0) - 1.0
+
+    flight_time = total_flight_time(
+        10.0, -90.0, gravity, initial_height=20.0
+    )
+
+    assert flight_time == pytest.approx(expected_flight_time)
+
+    assert maximum_height(10.0, -90.0, gravity, initial_height=20.0) == pytest.approx(20.0)
+
+    assert horizontal_range(10.0, -90.0, gravity, initial_height=20.0) == pytest.approx(0.0, abs=1e-12)
+
+    _, final_vertical_velocity = velocity_at_time(
+        10.0, -90.0, flight_time, gravity
+    )
+
+    assert final_vertical_velocity == pytest.approx(-10.0 * math.sqrt(5.0))
