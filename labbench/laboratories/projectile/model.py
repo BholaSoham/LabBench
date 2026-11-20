@@ -4,29 +4,7 @@ this module contains the equations and calculations for ideal projectile motion
 """
 import math
 import sys
-from numbers import Real
-
-def _validate_finite(name:str,value:float,*,minimum:float | None = None, strictly_greater:bool = False) -> float:
-    """Validate a real, finite numeric input and return it as a float. """
-
-    if isinstance(value,bool) or not isinstance(value, Real):
-        raise ValueError(f"{name} must be a real number.")
-    try:
-        value = float(value)
-    except (OverflowError, TypeError, ValueError):
-        raise ValueError(f"{name} must be a finite number.") from None
-
-    if not math.isfinite(value):
-        raise ValueError(f"{name} must be finite.")
-
-    if minimum is not None:
-        if strictly_greater and value <= minimum:
-            raise ValueError(f"{name} must be greater than {minimum}.")
-        if not strictly_greater and value < minimum:
-            raise ValueError(f"{name} must be at least {minimum}.")
-    
-    return value
-
+from labbench.core.validation import validate_finite
 
 
 def velocity_components(initial_speed:float, launch_angle_deg:float) -> tuple[float, float]:
@@ -42,10 +20,10 @@ def velocity_components(initial_speed:float, launch_angle_deg:float) -> tuple[fl
         A tuple containing (horizontal_velocity, vertical_velocity)
         in metres per second.
     """
-    initial_speed = _validate_finite(
+    initial_speed = validate_finite(
         "Initial speed", initial_speed, minimum=0
     )
-    launch_angle_deg = _validate_finite(
+    launch_angle_deg = validate_finite(
         "Launch angle", launch_angle_deg
     )
 
@@ -70,17 +48,17 @@ def position_at_time(initial_speed:float, launch_angle_deg:float, time:float, gr
         A tuple containing (horizontal_position, vertical_position)
         in metres.
     """
-    initial_speed = _validate_finite(
+    initial_speed = validate_finite(
         "Initial speed", initial_speed, minimum=0
     )
-    launch_angle_deg = _validate_finite(
+    launch_angle_deg = validate_finite(
         "Launch angle", launch_angle_deg
     )
-    time = _validate_finite("Time", time, minimum=0)
-    gravity = _validate_finite(
+    time = validate_finite("Time", time, minimum=0)
+    gravity = validate_finite(
         "Gravity", gravity, minimum=0, strictly_greater=True
     )
-    initial_height = _validate_finite(
+    initial_height = validate_finite(
         "Initial height", initial_height, minimum=0
     )
 
@@ -100,14 +78,14 @@ def velocity_at_time(initial_speed:float, launch_angle_deg:float, time:float, gr
         A tuple containing (horizontal_velocity, vertical_velocity) in metres per second
     """
 
-    initial_speed = _validate_finite(
+    initial_speed = validate_finite(
         "Initial speed", initial_speed, minimum=0
     )
-    launch_angle_deg = _validate_finite(
+    launch_angle_deg = validate_finite(
         "Launch angle", launch_angle_deg
     )
-    time = _validate_finite("Time", time, minimum=0)
-    gravity = _validate_finite(
+    time = validate_finite("Time", time, minimum=0)
+    gravity = validate_finite(
         "Gravity", gravity, minimum=0, strictly_greater=True
     )
     
@@ -123,13 +101,13 @@ def time_to_max_height(initial_speed:float, launch_angle_deg:float, gravity:floa
         time in seconds
     """
 
-    initial_speed = _validate_finite(
+    initial_speed = validate_finite(
         "Initial speed", initial_speed, minimum=0
     )
-    launch_angle_deg = _validate_finite(
+    launch_angle_deg = validate_finite(
         "Launch angle", launch_angle_deg
     )
-    gravity = _validate_finite(
+    gravity = validate_finite(
         "Gravity", gravity, minimum=0, strictly_greater=True
     )
     _, vertical_velocity = velocity_components(initial_speed, launch_angle_deg)
@@ -142,16 +120,16 @@ def maximum_height(initial_speed:float, launch_angle_deg:float, gravity:float, i
     Returns:
         Maximum height (in metres)
     """
-    initial_speed = _validate_finite(
+    initial_speed = validate_finite(
         "Initial speed", initial_speed, minimum=0
     )
-    launch_angle_deg = _validate_finite(
+    launch_angle_deg = validate_finite(
         "Launch angle", launch_angle_deg
     )
-    gravity = _validate_finite(
+    gravity = validate_finite(
         "Gravity", gravity, minimum=0, strictly_greater=True
     )
-    initial_height = _validate_finite(
+    initial_height = validate_finite(
         "Initial height", initial_height, minimum=0
     )
     
@@ -172,16 +150,16 @@ def total_flight_time(initial_speed:float, launch_angle_deg:float, gravity:float
     Returns:
         Total flight time in seconds.    
     """
-    initial_speed = _validate_finite(
+    initial_speed = validate_finite(
         "Initial speed", initial_speed, minimum=0
     )
-    launch_angle_deg = _validate_finite(
+    launch_angle_deg = validate_finite(
         "Launch angle", launch_angle_deg
     )
-    gravity = _validate_finite(
+    gravity = validate_finite(
         "Gravity", gravity, minimum=0, strictly_greater=True
     )
-    initial_height = _validate_finite(
+    initial_height = validate_finite(
         "Initial height", initial_height, minimum=0
     )
     
@@ -236,7 +214,7 @@ def trajectory_points(initial_speed: float,launch_angle_deg: float,gravity: floa
         A list of (x, y) positions in metres.
     """
 
-    time_step = _validate_finite("Time step",time_step,minimum=0,strictly_greater=True)
+    time_step = validate_finite("Time step",time_step,minimum=0,strictly_greater=True)
     flight_time = total_flight_time(initial_speed,launch_angle_deg,gravity,initial_height)
     step_ratio = flight_time / time_step
 
