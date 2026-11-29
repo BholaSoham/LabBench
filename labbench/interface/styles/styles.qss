@@ -1,0 +1,109 @@
+
+/* LabBench — Obsidian & Champagne */
+
+QWidget {
+    color: #EAE6DD;
+    font-family: ".AppleSystemUIFont", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+}
+
+QMainWindow,
+QWidget#app_root {
+    background-color: #17191C;
+}
+
+QStackedWidget {
+    background: transparent;
+    border: none;
+}
+
+QLabel#eyebrow {
+    color: #BBA17E;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+QLabel#page_title {
+    color: #EAE6DD;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+QLabel#page_subtitle {
+    color: #A7A69F;
+    font-size: 13px;
+}
+
+QLabel#card_title {
+    color: #EAE6DD;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+QLabel#card_description {
+    color: #A7A69F;
+    font-size: 12px;
+}
+
+QPushButton#primary_button {
+    background-color: #C49A68;
+    color: #17191C;
+    border: 1px solid #D5B48C;
+    border-radius: 17px;
+    padding: 11px 20px;
+    font-weight: 700;
+}
+
+QPushButton#primary_button:hover {
+    background-color: #D1AD81;
+}
+
+QPushButton#primary_button:pressed {
+    background-color: #AA8052;
+}
+
+QLineEdit,
+QSpinBox,
+QDoubleSpinBox,
+QComboBox {
+    background-color: #25282B;
+    color: #EAE6DD;
+    border: 1px solid #494943;
+    border-radius: 12px;
+    padding: 9px 12px;
+    selection-background-color: #8F7658;
+}
+
+QLineEdit:focus,
+QSpinBox:focus,
+QDoubleSpinBox:focus,
+QComboBox:focus {
+    border: 1px solid #C49A68;
+}
+
+QScrollArea {
+    background: transparent;
+    border: none;
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 7px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical {
+    background: #625B50;
+    border-radius: 3px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #C49A68;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}

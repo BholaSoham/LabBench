@@ -1,0 +1,7 @@
+"""Launch the LabBench desktop application."""
+
+from labbench.interface.app import main
+
+
+if __name__ == "__main__":
+    main()
