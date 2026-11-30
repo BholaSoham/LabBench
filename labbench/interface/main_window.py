@@ -1,9 +1,8 @@
 
-"""Main LabBench window with animated page transitions."""
+"""Main LabBench window with lightweight animated page transitions."""
 
 from PySide6.QtCore import (
     QEasingCurve,
-    QParallelAnimationGroup,
     QPropertyAnimation,
     QPoint,
 )
@@ -12,9 +11,7 @@ from PySide6.QtWidgets import (
     QStackedWidget,
     QVBoxLayout,
     QWidget,
-    QGraphicsOpacityEffect,
 )
-
 from labbench.interface.components.top_navigation import TopNavigation
 from labbench.interface.pages.home_page import HomePage
 from labbench.interface.pages.projectile_page import ProjectilePage
@@ -52,11 +49,10 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.pages, 1)
 
         self.page_indices = {}
-        self.page_effects = {}
-        self._transition_group = None
+        self._transition_animation = None
         self._current_page_id = None
 
-        # Home page and its card-navigation signal.
+        # Create pages once and retain them.
         self.home_page = HomePage()
         self.home_page.lab_selected.connect(self.navigate)
 
@@ -72,12 +68,6 @@ class MainWindow(QMainWindow):
         index = self.pages.addWidget(page)
         self.page_indices[page_id] = index
 
-        effect = QGraphicsOpacityEffect(page)
-        effect.setOpacity(1.0)
-        page.setGraphicsEffect(effect)
-
-        self.page_effects[page_id] = effect
-
     def navigate(self, page_id, animated=True):
         if page_id not in self.page_indices:
             return
@@ -89,49 +79,43 @@ class MainWindow(QMainWindow):
 
         page = self.pages.widget(self.page_indices[page_id])
 
-        # Stop any previous transition before starting another.
-        if self._transition_group is not None:
-            self._transition_group.stop()
-            self._transition_group.deleteLater()
-            self._transition_group = None
+        # Stop any previous transition.
+        if self._transition_animation is not None:
+            self._transition_animation.stop()
+            self._transition_animation.deleteLater()
+            self._transition_animation = None
 
         self.pages.setCurrentWidget(page)
-
-        effect = self.page_effects[page_id]
-        effect.setOpacity(1.0)
 
         if not animated or self._current_page_id is None:
             page.move(0, 0)
             self._current_page_id = page_id
             return
 
-        duration = ANIMATION["page_duration_ms"]
+        # Lightweight slide only. Avoid opacity effects on
+        # expensive scientific plotting widgets.
+        duration = min(
+            ANIMATION["page_duration_ms"], 180
+        )
 
-        start_position = QPoint(22, 0)
+        start_position = QPoint(12, 0)
         target_position = QPoint(0, 0)
 
         page.move(start_position)
-        effect.setOpacity(0.0)
 
-        fade = QPropertyAnimation(effect, b"opacity")
-        fade.setDuration(duration)
-        fade.setStartValue(0.0)
-        fade.setEndValue(1.0)
-        fade.setEasingCurve(QEasingCurve.Type.OutCubic)
+        animation = QPropertyAnimation(page, b"pos", self)
+        animation.setDuration(duration)
+        animation.setStartValue(start_position)
+        animation.setEndValue(target_position)
+        animation.setEasingCurve(
+            QEasingCurve.Type.OutCubic
+        )
 
-        slide = QPropertyAnimation(page, b"pos")
-        slide.setDuration(duration)
-        slide.setStartValue(start_position)
-        slide.setEndValue(target_position)
-        slide.setEasingCurve(QEasingCurve.Type.OutCubic)
+        animation.finished.connect(
+            lambda p=page: p.move(0, 0)
+        )
 
-        group = QParallelAnimationGroup(self)
-        group.addAnimation(fade)
-        group.addAnimation(slide)
-
-        group.finished.connect(lambda p=page: p.move(0, 0))
-
-        self._transition_group = group
+        self._transition_animation = animation
         self._current_page_id = page_id
 
-        group.start()
+        animation.start()
