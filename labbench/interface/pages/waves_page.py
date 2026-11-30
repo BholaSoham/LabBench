@@ -31,7 +31,7 @@ class WavesPage(QWidget):
 
         placeholder = QLabel(
             "The experiment selector, configuration controls "
-            "and wave visualisation workspace will be built here."
+            "and wave visualisation workspace is being built here."
         )
         placeholder.setObjectName("card_description")
         placeholder.setWordWrap(True)
