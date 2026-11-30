@@ -5,10 +5,6 @@
 **Experiment. Simulate. Understand.**
 
 <p align="center">
-  <img src="assets/screenshots/overview.png" alt="LabBench Overview" width="900">
-</p>
-
-<p align="center">
   <img src="assets/screenshots/multi-projectile.png" alt="LabBench Multi-Projectile Simulation" width="900">
 </p>
 
